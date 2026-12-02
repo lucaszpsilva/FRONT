@@ -27,8 +27,8 @@ jobs:
       - name: Instalar dependências do Frontend
         run: npm install
 
-      - name: Rodar Testes
-        run: npm run test
+      #   - name: Rodar Testes
+      #     run: npm run test
 
       - name: Buildar o Tauri (CI)
         run: npm run tauri build

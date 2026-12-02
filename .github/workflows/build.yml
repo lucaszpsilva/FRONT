@@ -1,0 +1,37 @@
+name: "CI/CD Front PDV"
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    # Usa o Windows para compilar o app da forma correta
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Configurar o Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Instalar dependências do Frontend
+        run: npm install
+
+      - name: Rodar Testes
+        run: npm run test
+
+      - name: Buildar o Tauri (CI)
+        run: npm run tauri build
+        env:
+          # Evita que o Tauri tente gerar a assinatura durante o teste de CI
+          TAURI_SIGNING_PRIVATE_KEY: ""

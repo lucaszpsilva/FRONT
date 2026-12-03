@@ -64,7 +64,9 @@ app.post("/api/registrar-trial", async (req, res) => {
   try {
     const { machine_id_hash } = req.body;
     if (!machine_id_hash) {
-      return res.status(400).json({ sucesso: false, mensagem: "Machine ID não informado" });
+      return res
+        .status(400)
+        .json({ sucesso: false, mensagem: "Machine ID não informado" });
     }
 
     const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "";
@@ -99,7 +101,9 @@ app.post("/api/registrar-trial", async (req, res) => {
     });
   } catch (erro) {
     console.error("Erro ao registrar trial:", erro);
-    res.status(500).json({ sucesso: false, mensagem: "Erro interno ao registrar trial." });
+    res
+      .status(500)
+      .json({ sucesso: false, mensagem: "Erro interno ao registrar trial." });
   }
 });
 
@@ -107,7 +111,9 @@ app.post("/api/verificar-trial", async (req, res) => {
   try {
     const { machine_id_hash } = req.body;
     if (!machine_id_hash) {
-      return res.status(400).json({ liberado: false, mensagem: "Machine ID não informado" });
+      return res
+        .status(400)
+        .json({ liberado: false, mensagem: "Machine ID não informado" });
     }
 
     const resultado = await sql`
@@ -137,12 +143,13 @@ app.post("/api/verificar-trial", async (req, res) => {
     }
   } catch (erro) {
     console.error("Erro ao verificar trial:", erro);
-    res.status(500).json({ liberado: false, mensagem: "Erro interno ao verificar trial." });
+    res
+      .status(500)
+      .json({ liberado: false, mensagem: "Erro interno ao verificar trial." });
   }
 });
 
 export default app;
-
 
 // app.listen(3000, () => {
 //   console.log("API rodando em http://localhost:3000");

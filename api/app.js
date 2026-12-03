@@ -4,7 +4,13 @@ import cors from "cors";
 import { neon } from "@neondatabase/serverless";
 
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 app.use(express.json());
 
 const sql = neon(process.env.DATABASE_URL);
@@ -64,7 +70,10 @@ app.post("/api/registrar-trial", async (req, res) => {
   try {
     const { machine_id_hash } = req.body;
     if (!machine_id_hash) {
-      return res
+      return res;
+      {
+      }
+      res
         .status(400)
         .json({ sucesso: false, mensagem: "Machine ID não informado" });
     }

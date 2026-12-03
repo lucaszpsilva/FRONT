@@ -12,9 +12,8 @@
   "app": {
     "windows": [
       {
-        "title": "front",
-        "width": 800,
-        "height": 600
+        "title": "FRONT",
+        "maximized": true
       }
     ],
     "security": {

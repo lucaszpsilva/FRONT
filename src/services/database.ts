@@ -6,7 +6,7 @@ export async function getDatabase(): Promise<Database> {
   if (db) return db;
 
   // Conecta ao banco SQLite local (cria automaticamente se não existir)
-  db = await Database.load("sqlite:frontpdv.db");
+  db = await Database.load("sqlite:front.db");
 
   //   LICENÇA
 

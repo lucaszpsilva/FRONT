@@ -62,7 +62,7 @@ export const Licenca = () => {
     setAtivandoTrial(true);
     try {
       try {
-        await fetch("http://localhost:3000/api/registrar-trial", {
+        await fetch(`${import.meta.env.VITE_API_URL}/api/registrar-trial`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({}),
@@ -100,7 +100,7 @@ export const Licenca = () => {
     setCarregando(true);
     try {
       const resposta = await fetch(
-        "http://localhost:3000/api/validar-licenca",
+        `${import.meta.env.VITE_API_URL}/api/validar-licenca`,
         {
           method: "POST",
           headers: {

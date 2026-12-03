@@ -1,18 +1,11 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
 import { neon } from "@neondatabase/serverless";
+import cors from "cors";
 
 const app = express();
-app.use(
-  cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  }),
-);
 app.use(express.json());
-
+app.use(cors());  
 const sql = neon(process.env.DATABASE_URL);
 
 // Garantir que a tabela de trials exista no PostgreSQL (Neon)
@@ -70,9 +63,6 @@ app.post("/api/registrar-trial", async (req, res) => {
   try {
     const { machine_id_hash } = req.body;
     if (!machine_id_hash) {
-      return res;
-      {
-      }
       res
         .status(400)
         .json({ sucesso: false, mensagem: "Machine ID não informado" });
